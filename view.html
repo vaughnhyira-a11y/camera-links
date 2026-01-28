@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>View Camera</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+</head>
+<body>
+  <h2>Viewer</h2>
+  <p>Enter the Share ID provided by the camera owner.</p>
+  <input id="peerId" placeholder="Share ID" style="padding:10px;width:70%;">
+  <button onclick="connect()" style="padding:10px;">Connect</button>
+  <br><br>
+  <video id="remoteVideo" autoplay playsinline style="width:100%;max-width:480px;"></video>
+
+  <script src="https://cdn.peerjs.com/peerjs.min.js"></script>
+  <script>
+    const peer = new Peer();
+
+    function connect() {
+      const id = document.getElementById('peerId').value.trim();
+      if (!id) return alert('Enter a Share ID');
+      const call = peer.call(id, null);
+      call.on('stream', stream => {
+        document.getElementById('remoteVideo').srcObject = stream;
+      });
+    }
+  </script>
+</body>
+</html>
